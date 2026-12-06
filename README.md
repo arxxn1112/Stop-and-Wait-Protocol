@@ -11,6 +11,31 @@ To write a python program to perform stop and wait protocol
 5. If your frames reach the server it will send ACK signal to client
 6. Stop the Program
 ## PROGRAM
+
+# client.py
+```
+
+
+import socket
+
+s = socket.socket()
+s.connect(('localhost', 12345))
+
+n = int(input("Enter number of sequence no: "))
+
+for i in range(n):
+    frame = input("Enter frame: ")
+
+    s.send(frame.encode())
+    print("Frame sent:", frame)
+
+    ack = s.recv(1024).decode()
+    print("Acknowledgement received:", ack)
+
+s.send("exit".encode())
+s.close()
+
+```
 # server.py
 
 ```
@@ -36,30 +61,6 @@ while True:
 
 c.close()
 s.close()
-```
-# client.py
-```
-
-
-import socket
-
-s = socket.socket()
-s.connect(('localhost', 12345))
-
-n = int(input("Enter number of sequence no: "))
-
-for i in range(n):
-    frame = input("Enter frame: ")
-
-    s.send(frame.encode())
-    print("Frame sent:", frame)
-
-    ack = s.recv(1024).decode()
-    print("Acknowledgement received:", ack)
-
-s.send("exit".encode())
-s.close()
-
 ```
 ## OUTPUT
 
